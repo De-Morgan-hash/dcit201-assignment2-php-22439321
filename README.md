@@ -99,3 +99,33 @@ PHP Fatal error:  Cannot override final method Product::getSku() in /root/dcit20
 ```
 * `getSku()` is declared `final` in `Product`, which locks it so no child class can change it. 
 
+
+## QUESTION 3
+
+### POLYMORPHISM
+
+#### HOW TO RUN
+```console
+php index.php
+```
+
+#### OUTPUT
+```console
+--- 1. PROCESSING CHECKOUTS FOR GHS 200.00 ---
+Method: MTN Mobile Money | Amount: GHS 200.00 | Fee: GHS  2.00 | Total: GHS 202.00
+Method: Card (*0366) | Amount: GHS 200.00 | Fee: GHS  5.00 | Total: GHS 205.00
+Method: Cash | Amount: GHS 200.00 | Fee: GHS  0.00 | Total: GHS 200.00
+Method: Bank Transfer (GCB Bank) | Amount: GHS 200.00 | Fee: GHS  3.50 | Total: GHS 203.50
+
+Total of all fees: GHS 10.50
+
+--- 2. TESTING INVALID MOBILE MONEY NUMBER ---
+Rejected invalid number: Phone number must be 10 digits starting with 0
+
+```
+
+* `checkout()` gives different results because PHP picks each object's own `getName()` and `getFee()` methods at runtime (polymorphism), even though `checkout()` itself stays the same.
+
+* To add a gift voucher, add a `GiftVoucher` class that implements `PaymentMethod`, and include it in `index.php`.
+ 
+* You do not need to change `PaymentMethod`, `checkout()`, `Network`, or any existing payment classes. 
