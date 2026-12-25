@@ -17,7 +17,6 @@ php index.php
 
 #### OUTPUT
 ```console
-ERROR!
 --- 1. CREATING A VALID STUDENT RECORD ---
 Student ID: 10987654
 Student Name: Kwame Mensah
@@ -55,4 +54,48 @@ Readonly property error: Cannot modify readonly property StudentRecord::$student
 
 * `$score` is `private` so that there is controlled access to it whether to update or reassign it through the class.
 
+
+## QUESTION 2
+
+### INHERITANCE
+
+#### HOW TO RUN
+```console
+php index.php
+```
+
+#### OUTPUT
+```console
+--- 1. CREATING PRODUCTS ---
+--- 2. PRODUCT SUMMARIES ---
+Jasmine Rice 5kg (FD-001) - GHS 120.00 | Expires: 2027-06-15
+Evaporated Milk (FD-002) - GHS 18.50 | Expires: 2026-01-10
+Electrical Pressing Iron (EL-001) - GHS 350.00 | Warranty: 12 months
+Samsung Galaxy A15 (EL-002) - GHS 2,500.00 | Warranty: 24 months | Storage: 128GB
+
+--- 3. CHECKING FOOD EXPIRY DATES ---
+Is FD-001 expired? No
+Is FD-002 expired? Yes
+
+--- 4. APPLYING 10% DISCOUNT TO SMARTPHONE ---
+After discount: Samsung Galaxy A15 (EL-002) - GHS 2,250.00 | Warranty: 24 months | Storage: 128GB
+
+--- 5. CHECKING INHERITANCE HIERARCHY ---
+Is $phone an instance of SmartPhone? Yes
+Is $phone an instance of ElectronicItem? Yes
+Is $phone an instance of Product? Yes
+Direct parent of SmartPhone: ElectronicItem
+Parent of ElectronicItem: Product
+```
+
+* `$this->name` works in `SmartPhone` because it is `protected` in `Product`, so child classes can use it.
+
+* `$this->sku` does not work because it is private in `Product`, so only `Product` itself can use it directly.
+
+* Overriding `getSku()` in `FoodItem` gives this error: 
+
+```console
+PHP Fatal error:  Cannot override final method Product::getSku() in /root/dcit201-assignment2-php-22439321/q2-inheritance/FoodItem.php on line 24
+```
+* `getSku()` is declared `final` in `Product`, which locks it so no child class can change it. 
 
