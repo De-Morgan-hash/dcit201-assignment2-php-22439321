@@ -46,11 +46,12 @@ Readonly property error: Cannot modify readonly property StudentRecord::$student
 
 ```
 
+#### ANSWER TO README-SPECIFIC QUESTION
 * `private` controls who can access a property. Only code inside the class can read or change it.
 
 * `readonly` controls if a property can change. Once it is set it cannot be changed.
 
-* `$studentIFd` is `readonly` so that outside code can only read it without tampering its value
+* `$studentId` is `readonly` so that outside code can only read it without tampering its value
 
 * `$score` is `private` so that there is controlled access to it whether to update or reassign it through the class.
 
@@ -88,6 +89,7 @@ Direct parent of SmartPhone: ElectronicItem
 Parent of ElectronicItem: Product
 ```
 
+#### ANSWER TO README-SPECIFIC QUESTION
 * `$this->name` works in `SmartPhone` because it is `protected` in `Product`, so child classes can use it.
 
 * `$this->sku` does not work because it is private in `Product`, so only `Product` itself can use it directly.
@@ -124,8 +126,60 @@ Rejected invalid number: Phone number must be 10 digits starting with 0
 
 ```
 
+#### ANSWER TO README-SPECIFIC QUESTION
 * `checkout()` gives different results because PHP picks each object's own `getName()` and `getFee()` methods at runtime (polymorphism), even though `checkout()` itself stays the same.
 
 * To add a gift voucher, add a `GiftVoucher` class that implements `PaymentMethod`, and include it in `index.php`.
  
 * You do not need to change `PaymentMethod`, `checkout()`, `Network`, or any existing payment classes. 
+
+
+## QUESTION 4
+
+### ABSTRACTION
+
+#### HOW TO RUN
+```console
+php index.php
+```
+
+#### OUTPUT
+```console
+--- 1. CSV EXPORT OUTPUT ---
+Student ID,Name,Score,Grade
+10987654,Kwame Mensah,84.5,A
+10987655,Ama Serwaa,76,B+
+10987656,Kofi Boateng,62,C
+Total records: 3 | Generated on 2026-12-23
+
+--- 2. MARKDOWN EXPORT OUTPUT ---
+# DCIT 201 Lab Scores
+
+| Student ID | Name | Score | Grade |
+| --- | --- | --- | --- |
+| 10987654 | Kwame Mensah | 84.5 | A |
+| 10987655 | Ama Serwaa | 76 | B+ |
+| 10987656 | Kofi Boateng | 62 | C |
+
+*Total records: 3 | Generated on 2026-12-23*
+
+--- 3. SAVING BOTH REPORTS ---
+Saved CSV to: output/lab_scores.csv
+Saved Markdown to: output/lab_scores.md
+
+--- 4. TESTING ABSTRACT CLASS INSTANTIATION ---
+Cannot instantiate abstract class: Cannot instantiate abstract class ReportExporter
+```
+
+#### ANSWER TO README-SPECIFIC QUESTION
+* `export()` implements the Template Method pattern: it locks in the fixed sequence of checking for empty rows, extracting column keys, formatting the header, looping through each row, and appending the footer. Marking it final guarantees every report follows that exact pipeline so subclasses cannot skip validation or break output consistency
+
+* `formatHeader()` and `formatRow()` are abstract because the surrounding workflow knows when those steps happen, not how each format renders them. Subclasses like `CsvExporter` and `MarkdownExporter` must supply their own syntax (comma-separated lines vs. Markdown headings and pipes), while `formatFooter()` stays concrete with a default timestamped summary that subclasses can still extend.
+
+* `Exportable`: Defines the public contract (`export()` and `getFileExtension()`) that callers like `saveReport()` rely on. Any class can satisfy it regardless of inheritance hierarchy, enabling polymorphism across exporters. 
+* `ReportExporter`: Supplies the shared state (`$title`, `$date`), the `final export()` orchestration, default `formatFooter()` behavior, and `abstract` methods for subclasses to implement. 
+
+* `Timestampable`: Packages a reusable helper (`stamp()`) for code reuse without forcing unrelated classes into the same parent-child tree or consuming single inheritance.
+
+
+**Note:** AI assistance was used to help troubleshoot syntax/logic errors, verify OOP concepts, and structure this `README.md`.
